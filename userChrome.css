@@ -1,0 +1,330 @@
+:root {
+  --tab-min-height: 24px !important;
+
+  /* Catppuccin Macchiato */
+  --ctp-lavender: #b7bdf8;
+  --ctp-text: #cad3f5;
+  --ctp-surface0: #363a4f;
+  --ctp-base: #24273a;
+  --ctp-red: #ed8796;
+  --ctp-yellow: #eed49f;
+  --ctp-green: #a6da95;
+}
+
+/* Font */
+*,
+*::before,
+*::after {
+  font-family: "JetBrainsMono Nerd Font", "JetBrains Mono", monospace !important;
+}
+
+/* Restyle link hover hints */
+#statuspanel {
+  opacity: 0.5;
+
+  #statuspanel-label {
+    font-family: monospace;
+    font-size: 10px;
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+    margin-bottom: 2px !important;
+  }
+}
+
+/* Restyle tabs */
+#TabsToolbar {
+  margin-bottom: -1px !important;
+
+  #tabbrowser-arrowscrollbox[orient="horizontal"] {
+    padding-left: 2px;
+  }
+
+  #tabbrowser-tabs {
+    --tab-border-radius: 10px;
+  }
+
+  .tab-label {
+    font-size: 1.1em !important;
+    margin-bottom: 1px !important;
+    margin-left: 1px !important;
+  }
+
+  #tabs-newtab-button,
+  .tab-close-button {
+    opacity: 0.25 !important;
+    &:hover { opacity: 0.75 !important; }
+    transition-property: opacity;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 0.1s;
+  }
+
+  #tabs-newtab-button > image {
+    padding-left: 5px !important;
+    padding-bottom: 5px !important;
+  }
+
+  .tabbrowser-tab {
+    opacity: 0.5;
+    transition: min-width 0.3s cubic-bezier(0.270, 0.910, 0.435, 1.280),
+                max-width 0.3s cubic-bezier(0.270, 0.910, 0.435, 1.280),
+                opacity 0.2s ease !important;
+
+    &[visuallyselected] { opacity: 1 !important; }
+    & .tab-background { opacity: 0.25 !important; }
+  }
+
+  /* Animacja rozszerzania wybranej karty */
+  .tabbrowser-tab[fadein]:not([pinned]) {
+    max-width: 175px !important;
+  }
+
+  .tabbrowser-tab[selected]:not([pinned]) {
+    min-width: 250px !important;
+    max-width: 250px !important;
+  }
+
+  /* Hover na karcie */
+  .tabbrowser-tab:hover .tab-background {
+    background-color: var(--ctp-surface0) !important;
+  }
+
+  .tab-throbber,
+  .tab-icon-pending,
+  .tab-icon-image,
+  .tab-sharing-icon-overlay,
+  .tab-icon-overlay {
+    height: 14px !important;
+    width: 14px !important;
+  }
+
+  .tabbrowser-tab[usercontextid] > .tab-stack > .tab-background > .tab-context-line {
+    height: 26px !important;
+    border-radius: 8px !important;
+    margin: -1px -1px -1px -1px !important;
+    border: 2px solid var(--identity-icon-color);
+    background-color: unset !important;
+  }
+}
+
+/* Restyle URL bar */
+#nav-bar {
+  background: transparent !important;
+  border: none !important;
+
+  #urlbar-container {
+    --urlbar-container-height: 30px !important;
+  }
+
+  #urlbar {
+    --urlbar-height: 26px !important;
+    --urlbar-min-height: 26px !important;
+  }
+
+  box#identity-box {
+    order: 1;
+    gap: 4px;
+
+    box#identity-icon-box {
+      width: 22px;
+      justify-content: center;
+      order: 1;
+
+      #identity-icon-label {
+        display: none;
+      }
+    }
+
+    margin-inline-end: var(--identity-box-margin-inline) !important;
+  }
+
+  box#tracking-protection-icon-container {
+    order: 2;
+    margin-right: 1.5px;
+  }
+
+  hbox#page-action-buttons {
+    .urlbar-page-action {
+      margin-right: 4px;
+    }
+
+    #urlbar-zoom-button {
+      opacity: 0.5;
+      & > label {
+        min-width: unset !important;
+        padding-bottom: 0.5px !important;
+      }
+    }
+  }
+
+  *[role="button"],
+  #unified-extensions-button,
+  #PanelUI-menu-button {
+    opacity: 0.1 !important;
+    &:hover { opacity: 0.5 !important; }
+    &[open] { opacity: 1 !important; }
+    transition-property: opacity;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 0.1s;
+  }
+
+  #PanelUI-menu-button {
+    padding-left: 0 !important;
+    padding-right: 4px !important;
+  }
+
+  .urlbar-input-box {
+    padding-left: 4px !important;
+    padding-bottom: 1px !important;
+
+    .urlbar-input::placeholder {
+      color: transparent !important;
+    }
+  }
+
+  #urlbar-container {
+    margin: 0 4px !important;
+  }
+}
+
+/* Urlbar styling - Catppuccin (Ulauncher style) */
+#urlbar {
+  background: var(--ctp-base) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5) !important;
+}
+
+#urlbar-background {
+  border-radius: 12px !important;
+  border: 1px solid var(--ctp-surface0) !important;
+  background: var(--ctp-base) !important;
+}
+
+#urlbar[focused] #urlbar-background {
+  border: 2px solid var(--ctp-lavender) !important;
+}
+
+/* Wycentruj urlbar */
+#nav-bar #urlbar-container {
+  margin: 0 20% !important;
+}
+
+.urlbarView-url {
+  color: var(--ctp-lavender) !important;
+}
+
+/* Remove unnecessary UI elements */
+.titlebar-spacer,
+#back-button,
+#forward-button,
+#urlbar-searchmode-switcher,
+.tab-close-button {
+  display: none;
+}
+
+#urlbar-container {
+  opacity: 0.5 !important;
+}
+
+#customization-panelHolder > #widget-overflow-fixed-list:empty::before {
+  opacity: 0.1 !important;
+}
+
+/* macOS-style window buttons (Catppuccin) */
+.titlebar-buttonbox-container {
+  order: -1;
+  margin-left: 8px !important;
+  margin-right: 4px !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+.titlebar-button {
+  appearance: none !important;
+  width: 14px !important;
+  height: 14px !important;
+  min-width: 14px !important;
+  min-height: 14px !important;
+  max-width: 14px !important;
+  max-height: 14px !important;
+  border-radius: 50% !important;
+  border: none !important;
+  margin: 0 3px !important;
+  padding: 0 !important;
+  opacity: 0.85 !important;
+  transition: opacity 0.15s ease !important;
+
+  &:hover {
+    opacity: 1 !important;
+  }
+
+  /* Hide default icons */
+  & > .toolbarbutton-icon {
+    display: none !important;
+  }
+
+  & > .toolbarbutton-text {
+    display: none !important;
+  }
+}
+
+.titlebar-close {
+  background-color: var(--ctp-red) !important;
+  &::after { content: "✕"; }
+}
+
+.titlebar-min {
+  background-color: var(--ctp-yellow) !important;
+  &::after { content: "−"; }
+}
+
+.titlebar-max {
+  background-color: var(--ctp-green) !important;
+  &::after { content: "▴"; }
+}
+
+.titlebar-restore {
+  background-color: var(--ctp-green) !important;
+  &::after { content: "▾"; }
+}
+
+.titlebar-button::after {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 9px !important;
+  line-height: 1 !important;
+  color: var(--ctp-base) !important;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.titlebar-button:hover::after {
+  opacity: 1;
+}
+
+/* Autohide navbar */
+#navigator-toolbox {
+  border-bottom: none !important;
+}
+
+#nav-bar {
+  position: fixed !important;
+  top: 40px !important;
+  left: 20% !important;
+  right: 20% !important;
+  z-index: 1001 !important;
+}
+
+/* Closed state - przesuń poza ekran */
+#nav-bar:not([customizing]):not(:focus-within) {
+  top: -200px !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* Opened state - TYLKO przez Ctrl+L (focus) */
+#nav-bar:focus-within {
+  top: 40px !important;
+  opacity: 1 !important;
+  pointer-events: unset !important;
+}
